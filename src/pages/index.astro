@@ -1,8 +1,300 @@
 ---
+import {
+  AudioLines,
+  Music,
+  SlidersVertical,
+  Waves,
+  ArrowUp,
+  ArrowUpRight,
+  CircleHelp,
+  Download,
+  House,
+  Images,
+  SlidersHorizontal,
+} from "lucide-react";
+import {
+  app,
+  faqs,
+  formats,
+  integrations,
+  links,
+  privacyPoints,
+  screenshots,
+  soundcloudFeatures,
+  spotlights,
+} from "../content/site";
+import { Downloads } from "../components/landing/Downloads";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import LandingPage from "../components/LandingPage";
+import Player from "../components/aero/Player";
+import "../styles/aero.css";
+
+const badges = [Waves, Music, SlidersVertical];
+const navigation = [
+  ["Home", "#home", House],
+  ["Features", "#features", SlidersHorizontal],
+  ["Screenshots", "#screenshots", Images],
+  ["Downloads", "#downloads", Download],
+  ["FAQ", "#faq", CircleHelp],
+] as const;
 ---
 
 <BaseLayout>
-  <LandingPage client:load />
+    <nav aria-label="Main">
+      {navigation.map(([name, href, Icon]) => (
+        <a href={href} aria-label={name}>
+          <Icon size={17} />
+          <span>{name}</span>
+        </a>
+      ))}
+      <a href={links.github} data-analytics-event="github_button_clicked" data-analytics-target="github" data-analytics-placement="hero">
+        <img src="/assets/github-logo.svg" alt="" width="18" />
+        GitHub
+        <ArrowUpRight size={14} />
+      </a>
+    </nav>
+    <main>
+      <header>
+        <h1>
+          <span class="brand">
+          <span class="orb" aria-hidden="true">
+            {[
+              8, 14, 21, 31, 43, 32, 21, 13, 56, 13, 21, 32, 43, 31, 21, 14, 8,
+            ].map((h) => (
+              <i style={`height:${h}%`} />
+            ))}
+          </span>
+          <svg
+            class="word"
+            viewBox="0 0 515 155"
+            role="img"
+            aria-label="Playhead"
+          >
+            <defs>
+              <linearGradient id="metal" x2="0" y2="1">
+                <stop stop-color="white" />
+                <stop offset=".4" stop-color="#f5fbff" />
+                <stop offset=".51" stop-color="#d8efff" />
+                <stop offset=".52" stop-color="#91bfec" />
+                <stop offset=".72" stop-color="#fff" />
+                <stop offset="1" stop-color="#9cd5ff" />
+              </linearGradient>
+              <text
+                id="brand"
+                transform="skewX(-12)"
+                x="30"
+                y="116"
+                textLength="484"
+                lengthAdjust="spacingAndGlyphs"
+                font-family="Arial, sans-serif"
+                font-weight="900"
+                font-size="130"
+                letter-spacing="-2"
+              >
+                Playhead
+              </text>
+            </defs>
+            <g stroke-linejoin="round">
+              <use href="#brand" stroke="#032767" stroke-width="13" y="5" />
+              <use href="#brand" stroke="#4287d7" stroke-width="10" y="2" />
+              <use href="#brand" stroke="#fff" stroke-width="6" />
+              <use
+                href="#brand"
+                stroke="url(#metal)"
+                stroke-width="2.5"
+                fill="url(#metal)"
+              />
+            </g>
+          </svg>
+          <i class="spark"></i>
+          <i class="spark"></i>
+          </span>
+          <span class="tagline">A free, open-source waveform music player.</span>
+        </h1>
+        <a class="get" href="#downloads">
+          <Download size={25} strokeWidth={3} />
+          Download Playhead
+        </a>
+        <div class="platforms">
+          {["macOS", "Windows", "Linux"].map((name, i) => (
+            <a href="#downloads">
+              <img
+                width="17"
+                src={`/assets/${["apple", "windows", "linux"][i]}-logo.svg`}
+                alt=""
+              />
+              {name}
+            </a>
+          ))}
+        </div>
+      </header>
+      <Player client:load />
+      <div class="windows">
+        <section id="features" class="panel">
+          <h2>
+            <AudioLines />
+            Features
+          </h2>
+          <div class="features">
+            {spotlights.map(({ eyebrow, body, points }, i) => (
+              <article>
+                <h3>
+                  <span class:list={["badge", "badge-" + i]}>
+                    {badges.map(
+                      (Icon, index) =>
+                        index === i && <Icon size={18} strokeWidth={2.5} />,
+                    )}
+                  </span>
+                  {eyebrow}
+                </h3>
+                <p>{body}</p>
+                <details>
+                  <summary>More on {eyebrow.toLowerCase()}</summary>
+                  <ul>
+                    {i === 1 && (
+                      <li>Use BPM and key detection to plan transitions between tracks.</li>
+                    )}
+                    {points.map((point) => (
+                      <li>{point}</li>
+                    ))}
+                  </ul>
+                </details>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="screenshots" class="panel">
+          <h2>
+            <Images />
+            Desktop screenshots
+          </h2>
+          <div class="gallery">
+            <div class="tabs">
+              {screenshots.map(({ label, Icon }, i) => (
+                <button aria-pressed={i === 0}>
+                  <Icon size={15} />
+                  {label}
+                </button>
+              ))}
+            </div>
+            {screenshots.map(({ src, alt, width, height }, i) => (
+              <a href={src} hidden={i !== 0} target="_blank" rel="noopener">
+                <img {src} {alt} {width} {height} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        </section>
+        <section class="panel info">
+          <h2>
+            <SlidersHorizontal />
+            Library &amp; playback
+          </h2>
+          <div class="columns">
+            <article>
+              <h3>Your music, your folders</h3>
+              <p>
+                Play albums gaplessly, edit tags, follow synced lyrics and keep
+                your folder structure.
+              </p>
+              <p>{formats.join(" · ")}</p>
+              {privacyPoints.map(({ title, body }) => (
+                <details>
+                  <summary>{title}</summary>
+                  <p>{body}</p>
+                </details>
+              ))}
+            </article>
+            <article>
+              <h3>Connected listening</h3>
+              <p>
+                Stream your SoundCloud likes alongside local files and see timed
+                comments on the waveform.
+              </p>
+              <details>
+                <summary>SoundCloud</summary>
+                <ul>
+                  {soundcloudFeatures.map(({ body }) => (
+                    <li>{body}</li>
+                  ))}
+                </ul>
+              </details>
+              {integrations.map(({ name, body }) => (
+                <details>
+                  <summary>{name}</summary>
+                  <p>{name === "Music servers" && "Network streaming lets you play music stored on another computer. "}{body}</p>
+                </details>
+              ))}
+            </article>
+          </div>
+        </section>
+        <div class="panel install">
+          <Downloads />
+        </div>
+        <section id="faq" class="panel" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">
+            <CircleHelp />
+            Frequently asked questions
+          </h2>
+          <div>
+            {faqs.map(({ id, question, answer, source }) => (
+              <details {id} name="playhead-faq">
+                <summary>{question}</summary>
+                <div>
+                  <p>
+                    {answer}{" "}
+                    {source && <a href={source.href}>{source.label}</a>}
+                  </p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span>
+        Built by <a href={app.author.url}>{app.author.name}</a>
+      </span>
+      <a href={links.github} data-analytics-event="github_button_clicked" data-analytics-target="github" data-analytics-placement="footer">GitHub</a>
+      <a href="#home">
+        Back to top <ArrowUp size={14} />
+      </a>
+    </footer>
+    <script>
+      const rows = document.querySelectorAll("#downloads li");
+      document
+        .querySelectorAll(".platforms a, .get, nav a[href='#downloads']")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            const platform = link.textContent?.trim();
+            rows.forEach((row) =>
+              row.classList.toggle(
+                "chosen",
+                !!platform &&
+                  !!row.querySelector("h3")?.textContent?.startsWith(platform),
+              ),
+            );
+          });
+        });
+
+      const tabs = document.querySelectorAll(".tabs button");
+      const images = document.querySelectorAll<HTMLElement>(".gallery a");
+      tabs.forEach((tab, index) =>
+        tab.addEventListener("click", () => {
+          tabs.forEach((button, i) => {
+            button.setAttribute("aria-pressed", String(index === i));
+            images[i].hidden = index !== i;
+          });
+        }),
+      );
+
+      function openQuestion() {
+        const question = document.getElementById(location.hash.slice(1));
+        if (question instanceof HTMLDetailsElement) {
+          question.open = true;
+          question.scrollIntoView();
+        }
+      }
+      window.addEventListener("hashchange", openQuestion);
+      openQuestion();
+    </script>
 </BaseLayout>
