@@ -14,12 +14,6 @@ export function Downloads() {
       >
         Download Playhead
       </h2>
-      <p className="mt-3 text-center font-medium text-[var(--website-text-muted)]">
-        Stable release {app.version} ·{" "}
-        <a href={links.releaseNotes} className="underline underline-offset-4">
-          Release notes
-        </a>
-      </p>
       <ul className="mt-8 divide-y divide-black/15 border-y border-black/15">
         {downloads.map(({ platform, arch, files }) => (
           <li
@@ -57,6 +51,14 @@ export function Downloads() {
         <code className="rounded-lg bg-black/5 px-3 py-2 text-center text-[11px] min-[390px]:text-xs sm:text-sm select-all">
           {app.homebrew}
         </code>
+      </p>
+      <p className="mt-4 text-center text-sm font-semibold tracking-tight">
+        <a
+          href={links.releaseNotes}
+          className="underline decoration-black/30 underline-offset-4 hover:decoration-current"
+        >
+          Release notes
+        </a>
       </p>
     </section>
   );

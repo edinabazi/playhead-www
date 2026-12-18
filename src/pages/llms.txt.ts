@@ -23,7 +23,7 @@ export function GET() {
 
 > Playhead is a free, open-source waveform music player for macOS, Windows and Linux. Play your local collection offline without an account, ads or a subscription.
 
-The current stable release is [Playhead ${app.version}](${links.releaseNotes}) by [${app.author.name}](${app.author.url}).
+Playhead is built by [${app.author.name}](${app.author.url}). [Latest release notes](${links.releaseNotes})
 
 ## Downloads
 

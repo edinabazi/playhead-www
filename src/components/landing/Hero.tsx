@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { links, screenshots } from "../../content/site";
+import { screenshots } from "../../content/site";
 import { CtaButtons } from "./CtaButtons";
 import { ease, revealAnimate, softRevealInitial } from "./motion";
 
@@ -110,28 +109,6 @@ export function Hero() {
   const loadInitial = prefersReducedMotion ? false : softRevealInitial;
   const transition = { duration: prefersReducedMotion ? 0 : 0.75, ease };
 
-  // The main CTA also links here on platforms without a direct download.
-  function handleDownloadLink(event: React.MouseEvent<HTMLDivElement>) {
-    if (
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      !(event.target instanceof Element) ||
-      !event.target.closest('a[href="#downloads"]')
-    )
-      return;
-
-    const downloads = document.getElementById("downloads");
-    if (!downloads) return;
-
-    event.preventDefault();
-    downloads.focus({ preventScroll: true });
-    downloads.scrollIntoView({
-      behavior: prefersReducedMotion ? "instant" : "smooth",
-    });
-  }
-
   return (
     <section className="flex w-full max-w-[1320px] flex-col items-center px-5">
       <motion.div
@@ -171,31 +148,16 @@ export function Hero() {
       </motion.div>
 
       <motion.div
-        className="motion-preload group/cta relative z-30 mt-7 flex flex-col items-center max-[600px]:w-full"
-        onClick={handleDownloadLink}
+        className="motion-preload relative z-30 mt-7 flex flex-col items-center max-[600px]:w-full"
         initial={loadInitial}
         animate={{
           ...revealAnimate,
-          // Even blur(0) prevents the Mac menu from blurring the page behind it.
+          // Even blur(0) prevents the download menu from blurring the page behind it.
           transitionEnd: { filter: "none" },
         }}
         transition={{ ...transition, delay: 0.18 }}
       >
         <CtaButtons placement="hero" />
-        <div className="mt-4 flex items-center gap-5 text-sm font-semibold tracking-tight text-[var(--website-text-muted)]">
-          <a
-            className="underline underline-offset-4 group-has-[a[data-download-picker]]/cta:hidden"
-            href="#downloads"
-          >
-            All downloads
-          </a>
-          <a
-            className="inline-flex items-center gap-0.5 hover:underline underline-offset-4"
-            href={links.releaseNotes}
-          >
-            What’s new in 1.0 <ArrowUpRight aria-hidden="true" size={16} />
-          </a>
-        </div>
       </motion.div>
 
       <motion.div

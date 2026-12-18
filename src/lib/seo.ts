@@ -89,7 +89,6 @@ export function softwareJsonLd() {
         },
         isAccessibleForFree: true,
         license: app.license,
-        softwareVersion: app.version,
         downloadUrl: downloads.flatMap(({ files }) =>
           files.map(([, href]) => href),
         ),

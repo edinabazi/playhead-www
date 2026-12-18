@@ -30,7 +30,6 @@ const download = `${latest}/download/Playhead`;
 
 export const app = {
   name: "Playhead",
-  version: "1.0.0",
   author: { name: "Edin Abazi", url: "https://edinabazi.com" },
   license: `${github}/blob/main/LICENSE`,
   homebrew: "brew install --cask edinabazi/tap/playhead",
@@ -41,11 +40,13 @@ export const links = {
   github,
   issues: `${github}/issues`,
   tracking: `${github}/blob/main/docs/tracking.md`,
-  latest,
-  releaseNotes: `${github}/releases/tag/v${app.version}`,
+  releaseNotes: latest,
   downloadMacAppleSilicon: `${download}-mac-arm64.dmg`,
   downloadMacIntel: `${download}-mac-x64.dmg`,
   downloadWindows: `${download}-win-x64.exe`,
+  downloadWindowsZip: `${download}-win-x64.zip`,
+  downloadLinuxX64: `${download}-linux-x86_64.AppImage`,
+  downloadLinuxArm64: `${download}-linux-aarch64.AppImage`,
 } as const;
 
 export const downloads = [
@@ -70,14 +71,14 @@ export const downloads = [
     arch: "x64",
     files: [
       ["Installer", links.downloadWindows],
-      ["ZIP", `${download}-win-x64.zip`],
+      ["ZIP", links.downloadWindowsZip],
     ],
   },
   {
     platform: "Linux",
     arch: "x86_64",
     files: [
-      ["AppImage", `${download}-linux-x86_64.AppImage`],
+      ["AppImage", links.downloadLinuxX64],
       ["Debian", `${download}-linux-amd64.deb`],
       ["tar.gz", `${download}-linux-x64.tar.gz`],
     ],
@@ -86,7 +87,7 @@ export const downloads = [
     platform: "Linux",
     arch: "ARM64",
     files: [
-      ["AppImage", `${download}-linux-aarch64.AppImage`],
+      ["AppImage", links.downloadLinuxArm64],
       ["Debian", `${download}-linux-arm64.deb`],
       ["tar.gz", `${download}-linux-arm64.tar.gz`],
     ],

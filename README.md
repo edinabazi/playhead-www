@@ -54,6 +54,6 @@ Astro prerenders the homepage and the AI summary at build time. Copy and metadat
 
 - `public/robots.txt` allows all crawlers, including AI assistants, and points to the sitemap
 - `public/sitemap.xml` lists the page. Update `lastmod` when the content changes
-- `src/pages/llms.txt.ts` generates `/llms.txt` from the app version, downloads, FAQ and integrations in `src/content/site.ts`. Check `dist/client/llms.txt` after building.
+- `src/pages/llms.txt.ts` generates `/llms.txt` from the release link, downloads, FAQ and integrations in `src/content/site.ts`. Check `dist/client/llms.txt` after building.
 
 The canonical site URL is `https://playheadapp.com`.

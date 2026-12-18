@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { links } from "../../content/site";
 import { ease } from "./motion";
 
@@ -9,55 +9,86 @@ type Platform = "mac" | "windows" | "linux" | "other";
 const caretDownPath = "M6 9L12 15L18 9";
 const caretUpPath = "M6 15L12 9L18 15";
 
-const macDownloads = [
-  {
-    label: "Apple Silicon",
-    detail: "M-series Macs",
-    href: links.downloadMacAppleSilicon,
-    logo: "/assets/apple-logo.svg",
-    logoClassName: "h-7 w-auto",
-  },
-  {
-    label: "Intel Macs",
-    detail: "Older Intel models",
-    href: links.downloadMacIntel,
-    logo: "/assets/intel-logo.svg",
-    logoClassName: "h-7 w-auto",
-  },
-] as const;
+type DownloadOption = {
+  label: string;
+  detail: string;
+  href: string;
+  target: string;
+  logo?: string;
+};
 
 const platformDownloads: Record<
   Platform,
   {
     label: string;
-    href: string;
     logo: string;
     logoClassName: string;
+    options: DownloadOption[];
   }
 > = {
   mac: {
     label: "Download for Mac",
-    href: links.downloadMacAppleSilicon,
     logo: "/assets/apple-logo.svg",
     logoClassName: "h-[30px] w-5",
+    options: [
+      {
+        label: "Apple Silicon",
+        detail: "M-series Macs",
+        href: links.downloadMacAppleSilicon,
+        target: "macos_silicon",
+      },
+      {
+        label: "Intel Macs",
+        detail: "Older Intel models",
+        href: links.downloadMacIntel,
+        target: "macos_intel",
+        logo: "/assets/intel-logo.svg",
+      },
+    ],
   },
   windows: {
     label: "Download for Windows",
-    href: links.downloadWindows,
     logo: "/assets/windows-logo.svg",
     logoClassName: "size-[25px]",
-  },
-  other: {
-    label: "Download Playhead",
-    href: "#downloads",
-    logo: "/assets/playhead-icon-logo.png",
-    logoClassName: "size-7",
+    options: [
+      {
+        label: "Installer",
+        detail: "Windows x64 · EXE",
+        href: links.downloadWindows,
+        target: "windows",
+      },
+      {
+        label: "ZIP archive",
+        detail: "Windows x64",
+        href: links.downloadWindowsZip,
+        target: "windows_x64_zip",
+      },
+    ],
   },
   linux: {
     label: "Download for Linux",
-    href: "#downloads",
     logo: "/assets/linux-logo.svg",
     logoClassName: "size-[29px]",
+    options: [
+      {
+        label: "x86_64",
+        detail: "AppImage · Intel and AMD",
+        href: links.downloadLinuxX64,
+        target: "linux_x86_64_appimage",
+      },
+      {
+        label: "ARM64",
+        detail: "AppImage · ARM",
+        href: links.downloadLinuxArm64,
+        target: "linux_arm64_appimage",
+      },
+    ],
+  },
+  other: {
+    label: "Download Playhead",
+    logo: "/assets/playhead-icon-logo.png",
+    logoClassName: "size-7",
+    options: [],
   },
 };
 
@@ -93,7 +124,22 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
   const downloadRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const activeDownload = platformDownloads[activePlatform];
-  const isMacDownload = activePlatform === "mac";
+  const { options } = activeDownload;
+
+  function showAllDownloads(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+
+    const downloads = document.getElementById("downloads");
+    if (!downloads) return;
+
+    event.preventDefault();
+    setIsDownloadOpen(false);
+    downloads.focus({ preventScroll: true });
+    downloads.scrollIntoView({
+      behavior: prefersReducedMotion ? "instant" : "smooth",
+    });
+  }
 
   useEffect(() => {
     setActivePlatform(detectPlatform());
@@ -128,8 +174,8 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
   }, [isDownloadOpen]);
 
   const downloadButtonContent = (
-    <div className="inline-flex translate-x-0 items-center gap-3 transition duration-300 ease-out group-hover:-translate-x-8">
-      <span className="shrink-0 translate-x-0 opacity-100 transition duration-300 ease-out group-hover:-translate-x-full group-hover:scale-x-50 group-hover:opacity-0 group-hover:blur-sm">
+    <div className="inline-flex translate-x-0 items-center gap-3 transition duration-300 ease-out group-hover:-translate-x-8 group-aria-expanded:-translate-x-8">
+      <span className="shrink-0 translate-x-0 opacity-100 transition duration-300 ease-out group-hover:-translate-x-full group-hover:scale-x-50 group-hover:opacity-0 group-hover:blur-sm group-aria-expanded:opacity-0">
         <img
           src={activeDownload.logo}
           alt=""
@@ -155,7 +201,7 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
         }}
         className="relative flex flex-col items-center gap-2 max-[600px]:w-full"
       >
-        {isMacDownload ? (
+        {options.length > 0 ? (
           <button
             type="button"
             aria-expanded={isDownloadOpen}
@@ -194,17 +240,8 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
           </button>
         ) : (
           <a
-            href={activeDownload.href}
-            data-download-picker={
-              activeDownload.href === "#downloads" || undefined
-            }
-            data-analytics-event={
-              activePlatform === "windows"
-                ? "download_button_clicked"
-                : undefined
-            }
-            data-analytics-target={activePlatform}
-            data-analytics-placement={placement}
+            href="#downloads"
+            onClick={showAllDownloads}
             className="group relative inline-flex h-16 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[var(--website-ui-primary)] px-5 py-4 text-xl font-semibold tracking-[-0.04em] text-[var(--website-text-primary-on-dark)] shadow-[0_18px_52px_rgba(34,34,29,0.22)] transition duration-300 ease-out hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--website-ui-primary)] max-[600px]:w-full"
           >
             {downloadButtonContent}
@@ -217,7 +254,7 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
           </a>
         )}
         <AnimatePresence>
-          {isMacDownload && isDownloadOpen && (
+          {isDownloadOpen && (
             <motion.div
               id={dropdownId}
               className="absolute left-0 top-[76px] z-20 w-full overflow-hidden rounded-xl border border-[rgba(34,34,29,0.12)] bg-[rgba(255,255,234,0.72)] p-2 text-left shadow-[0_28px_80px_rgba(34,34,29,0.28)] min-[601px]:left-1/2 min-[601px]:w-[330px] min-[601px]:-translate-x-1/2"
@@ -239,17 +276,13 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
               transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease }}
             >
               <div className="pointer-events-none absolute inset-x-3 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(34,34,29,0.42),transparent)]" />
-              {macDownloads.map((download, index) => (
+              {options.map((download, index) => (
                 <motion.a
                   key={download.href}
                   href={download.href}
                   onClick={() => setIsDownloadOpen(false)}
                   data-analytics-event="download_button_clicked"
-                  data-analytics-target={
-                    download.href === links.downloadMacAppleSilicon
-                      ? "macos_silicon"
-                      : "macos_intel"
-                  }
+                  data-analytics-target={download.target}
                   data-analytics-placement={placement}
                   className="group/item relative flex cursor-pointer items-center gap-3 overflow-hidden rounded-lg px-3 py-3 text-[var(--website-text-primary)] transition-colors duration-150 ease-out hover:bg-[var(--website-ui-primary)] hover:text-[var(--website-text-primary-on-dark)] focus-visible:bg-[var(--website-ui-primary)] focus-visible:text-[var(--website-text-primary-on-dark)] focus-visible:outline-none"
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
@@ -262,10 +295,10 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
                 >
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-[var(--website-ui-primary)]">
                     <img
-                      src={download.logo}
+                      src={download.logo ?? activeDownload.logo}
                       alt=""
                       aria-hidden="true"
-                      className={download.logoClassName}
+                      className="h-7 w-auto"
                     />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -284,6 +317,20 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
                   />
                 </motion.a>
               ))}
+              <div className="mx-3 my-1 border-t border-black/15" />
+              <a
+                href="#downloads"
+                onClick={showAllDownloads}
+                className="group/all flex items-center justify-between rounded-lg px-3 py-3 text-base font-semibold tracking-[-0.04em] transition-colors duration-150 hover:bg-[var(--website-ui-primary)] hover:text-[var(--website-text-primary-on-dark)] focus-visible:bg-[var(--website-ui-primary)] focus-visible:text-[var(--website-text-primary-on-dark)] focus-visible:outline-none"
+              >
+                All downloads
+                <ArrowDown
+                  aria-hidden="true"
+                  size={21}
+                  strokeWidth={2.1}
+                  className="opacity-55 transition duration-300 group-hover/all:translate-y-0.5 group-hover/all:opacity-100"
+                />
+              </a>
             </motion.div>
           )}
         </AnimatePresence>
