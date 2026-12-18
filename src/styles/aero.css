@@ -26,7 +26,7 @@ body:before {
   content: "";
   position: fixed;
   inset: 0;
-  background: url(/aero/sky.webp) center/100% 100% no-repeat;
+  background: url(/aero/sky.webp) center/cover no-repeat;
   z-index: -1;
 }
 body {
@@ -444,14 +444,8 @@ footer {
 footer a {
   font-weight: bold;
 }
-@media (min-aspect-ratio: 2/1) {
-  body:before {
-    background-size: cover;
-  }
-}
 @media (max-aspect-ratio: 1/1) {
   body:before {
-    background-size: cover;
     background-position: 80% center;
   }
 }
@@ -554,7 +548,6 @@ footer a {
 @media (max-aspect-ratio: 4/5) {
   body:before {
     background-image: url(/aero/portrait.webp);
-    background-size: cover;
     background-position: 50% 75%;
   }
 }
