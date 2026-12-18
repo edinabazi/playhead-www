@@ -19,6 +19,7 @@ export function useAnimationProps() {
   return {
     initial: revealInitial,
     whileInView: revealAnimate,
-    viewport: { once: true, amount: 0.22 },
+    // Long sections can exceed the viewport several times over on short screens.
+    viewport: { once: true },
   };
 }

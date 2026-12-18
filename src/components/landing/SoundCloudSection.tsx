@@ -35,8 +35,8 @@ export function SoundCloudSection() {
           Your SoundCloud, inside Playhead.
         </h2>
         <p className="mt-6 max-w-[620px] text-center text-base font-medium leading-[1.4] tracking-[-0.03em] text-[rgba(255,255,234,0.72)] sm:text-lg">
-          Connect SoundCloud and your collections play right beside your local
-          files, with the waveform-first player you already use.
+          Play your SoundCloud likes alongside local tracks and see comments
+          at the exact moment they were posted.
         </p>
         <div className="mt-12 w-full max-w-[760px] sm:mt-16">
           <SoundCloudVisual />
@@ -65,8 +65,8 @@ export function SoundCloudSection() {
           ))}
         </ul>
         <p className="mt-16 text-center text-sm sm:mt-24 font-medium tracking-[-0.02em] text-[rgba(255,255,234,0.5)]">
-          Optional. Connect it in Settings → Integrations. Streams tracks
-          SoundCloud makes available for playback.
+          Connect in Settings → Accounts. Playback depends on track availability
+          on SoundCloud.
         </p>
       </motion.div>
     </section>

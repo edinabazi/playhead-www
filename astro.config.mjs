@@ -15,5 +15,8 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    // Let Vite handle development modules before the Worker's catch-all route.
+    configPath: import.meta.env.DEV ? "./wrangler.dev.jsonc" : undefined,
+  }),
 });

@@ -4,8 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { links } from "../../content/site";
 import { ease } from "./motion";
 
-type Platform = "mac" | "windows" | "linux";
-type PreviewPlatform = Platform | "auto";
+type Platform = "mac" | "windows" | "linux" | "other";
 
 const caretDownPath = "M6 9L12 15L18 9";
 const caretUpPath = "M6 15L12 9L18 15";
@@ -34,7 +33,6 @@ const platformDownloads: Record<
     href: string;
     logo: string;
     logoClassName: string;
-    target?: "_blank";
   }
 > = {
   mac: {
@@ -49,16 +47,19 @@ const platformDownloads: Record<
     logo: "/assets/windows-logo.svg",
     logoClassName: "size-[25px]",
   },
+  other: {
+    label: "Download Playhead",
+    href: "#downloads",
+    logo: "/assets/playhead-icon-logo.png",
+    logoClassName: "size-7",
+  },
   linux: {
     label: "Download for Linux",
-    href: links.downloadLinux,
+    href: "#downloads",
     logo: "/assets/linux-logo.svg",
     logoClassName: "size-[29px]",
-    target: "_blank",
   },
 };
-
-const previewPlatforms: PreviewPlatform[] = ["auto", "mac", "windows", "linux"];
 
 function detectPlatform(): Platform {
   const platform =
@@ -71,9 +72,14 @@ function detectPlatform(): Platform {
     navigator.userAgent;
   const normalizedPlatform = platform.toLowerCase();
 
-  if (normalizedPlatform.includes("win")) return "windows";
+  if (
+    /android|iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (normalizedPlatform.includes("mac") && navigator.maxTouchPoints > 1)
+  )
+    return "other";
+  if (/\bwin(?:32|64|dows)\b/.test(normalizedPlatform)) return "windows";
   if (normalizedPlatform.includes("linux")) return "linux";
-  return "mac";
+  return normalizedPlatform.includes("mac") ? "mac" : "other";
 }
 
 type CtaButtonsProps = {
@@ -82,24 +88,15 @@ type CtaButtonsProps = {
 
 export function CtaButtons({ placement }: CtaButtonsProps) {
   const [isDownloadOpen, setIsDownloadOpen] = useState(false);
-  const [detectedPlatform, setDetectedPlatform] = useState<Platform>("mac");
-  const [previewPlatform, setPreviewPlatform] =
-    useState<PreviewPlatform>("auto");
-  const [showPreviewToggle, setShowPreviewToggle] = useState(false);
+  const [activePlatform, setActivePlatform] = useState<Platform>("other");
   const dropdownId = useId();
   const downloadRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const activePlatform =
-    previewPlatform === "auto" ? detectedPlatform : previewPlatform;
   const activeDownload = platformDownloads[activePlatform];
   const isMacDownload = activePlatform === "mac";
 
   useEffect(() => {
-    setDetectedPlatform(detectPlatform());
-    setShowPreviewToggle(
-      window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1",
-    );
+    setActivePlatform(detectPlatform());
   }, []);
 
   useEffect(() => {
@@ -117,6 +114,7 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsDownloadOpen(false);
+        downloadRef.current?.querySelector("button")?.focus();
       }
     }
 
@@ -128,12 +126,6 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isDownloadOpen]);
-
-  useEffect(() => {
-    if (!isMacDownload) {
-      setIsDownloadOpen(false);
-    }
-  }, [isMacDownload]);
 
   const downloadButtonContent = (
     <div className="inline-flex translate-x-0 items-center gap-3 transition duration-300 ease-out group-hover:-translate-x-8">
@@ -150,18 +142,26 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
   );
 
   return (
-    <div className="flex items-center gap-4 flex-row max-[529px]:w-full max-[529px]:flex-col sm:items-start sm:gap-8">
+    <div className="flex items-center gap-4 flex-row max-[600px]:w-full max-[600px]:flex-col sm:items-start sm:gap-8">
       <div
         ref={downloadRef}
-        className="relative flex flex-col items-center gap-2 max-[529px]:w-full"
+        onBlur={(event) => {
+          if (
+            event.relatedTarget &&
+            !event.currentTarget.contains(event.relatedTarget)
+          ) {
+            setIsDownloadOpen(false);
+          }
+        }}
+        className="relative flex flex-col items-center gap-2 max-[600px]:w-full"
       >
         {isMacDownload ? (
           <button
             type="button"
             aria-expanded={isDownloadOpen}
-            aria-controls={dropdownId}
+            aria-controls={isDownloadOpen ? dropdownId : undefined}
             onClick={() => setIsDownloadOpen((open) => !open)}
-            className="group relative inline-flex h-16 min-w-[244px] cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[var(--website-ui-primary)] px-5 py-4 text-xl font-semibold tracking-[-0.04em] text-[var(--website-text-primary-on-dark)] shadow-[0_18px_52px_rgba(34,34,29,0.22)] transition duration-300 ease-out hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--website-ui-primary)] max-[529px]:w-full"
+            className="group relative inline-flex h-16 min-w-[244px] cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[var(--website-ui-primary)] px-5 py-4 text-xl font-semibold tracking-[-0.04em] text-[var(--website-text-primary-on-dark)] shadow-[0_18px_52px_rgba(34,34,29,0.22)] transition duration-300 ease-out hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--website-ui-primary)] max-[600px]:w-full"
           >
             {downloadButtonContent}
             <motion.svg
@@ -195,16 +195,17 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
         ) : (
           <a
             href={activeDownload.href}
-            target={activeDownload.target}
-            rel={
-              activeDownload.target === "_blank"
-                ? "noopener noreferrer"
+            data-download-picker={
+              activeDownload.href === "#downloads" || undefined
+            }
+            data-analytics-event={
+              activePlatform === "windows"
+                ? "download_button_clicked"
                 : undefined
             }
-            data-analytics-event="download_button_clicked"
             data-analytics-target={activePlatform}
             data-analytics-placement={placement}
-            className="group relative inline-flex h-16 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[var(--website-ui-primary)] px-5 py-4 text-xl font-semibold tracking-[-0.04em] text-[var(--website-text-primary-on-dark)] shadow-[0_18px_52px_rgba(34,34,29,0.22)] transition duration-300 ease-out hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--website-ui-primary)] max-[529px]:w-full"
+            className="group relative inline-flex h-16 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[var(--website-ui-primary)] px-5 py-4 text-xl font-semibold tracking-[-0.04em] text-[var(--website-text-primary-on-dark)] shadow-[0_18px_52px_rgba(34,34,29,0.22)] transition duration-300 ease-out hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--website-ui-primary)] max-[600px]:w-full"
           >
             {downloadButtonContent}
             <ArrowRight
@@ -219,8 +220,7 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
           {isMacDownload && isDownloadOpen && (
             <motion.div
               id={dropdownId}
-              role="menu"
-              className="absolute left-0 top-[76px] z-20 w-full overflow-hidden rounded-xl border border-[rgba(34,34,29,0.12)] bg-[rgba(255,255,234,0.72)] p-2 text-left shadow-[0_28px_80px_rgba(34,34,29,0.28)] sm:left-1/2 sm:w-[min(92vw,330px)] sm:-translate-x-1/2"
+              className="absolute left-0 top-[76px] z-20 w-full overflow-hidden rounded-xl border border-[rgba(34,34,29,0.12)] bg-[rgba(255,255,234,0.72)] p-2 text-left shadow-[0_28px_80px_rgba(34,34,29,0.28)] min-[601px]:left-1/2 min-[601px]:w-[330px] min-[601px]:-translate-x-1/2"
               style={{
                 backdropFilter: "blur(28px) saturate(1.5)",
                 WebkitBackdropFilter: "blur(28px) saturate(1.5)",
@@ -242,7 +242,6 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
               {macDownloads.map((download, index) => (
                 <motion.a
                   key={download.href}
-                  role="menuitem"
                   href={download.href}
                   onClick={() => setIsDownloadOpen(false)}
                   data-analytics-event="download_button_clicked"
@@ -252,7 +251,7 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
                       : "macos_intel"
                   }
                   data-analytics-placement={placement}
-                  className="group/item relative flex cursor-pointer items-center gap-3 overflow-hidden rounded-lg px-3 py-3 text-[var(--website-text-primary)] transition duration-150 ease-out hover:bg-[var(--website-ui-primary)] hover:text-[var(--website-text-primary-on-dark)] focus-visible:bg-[var(--website-ui-primary)] focus-visible:text-[var(--website-text-primary-on-dark)] focus-visible:outline-none"
+                  className="group/item relative flex cursor-pointer items-center gap-3 overflow-hidden rounded-lg px-3 py-3 text-[var(--website-text-primary)] transition-colors duration-150 ease-out hover:bg-[var(--website-ui-primary)] hover:text-[var(--website-text-primary-on-dark)] focus-visible:bg-[var(--website-ui-primary)] focus-visible:text-[var(--website-text-primary-on-dark)] focus-visible:outline-none"
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
@@ -288,24 +287,6 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
             </motion.div>
           )}
         </AnimatePresence>
-        {showPreviewToggle && false && (
-          <div className="flex rounded-lg border border-[rgba(34,34,29,0.16)] p-1">
-            {previewPlatforms.map((platform) => (
-              <button
-                key={platform}
-                type="button"
-                onClick={() => setPreviewPlatform(platform)}
-                className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-bold capitalize tracking-[-0.03em] transition duration-200 ease-out ${
-                  previewPlatform === platform
-                    ? "bg-[var(--website-ui-primary)] text-[var(--website-text-primary-on-dark)]"
-                    : "text-[var(--website-text-muted)] hover:bg-[rgba(34,34,29,0.08)]"
-                }`}
-              >
-                {platform}
-              </button>
-            ))}
-          </div>
-        )}
         <a
           href={links.github}
           target="_blank"
@@ -313,7 +294,7 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
           data-analytics-event="github_button_clicked"
           data-analytics-target="github"
           data-analytics-placement={placement}
-          className="hidden items-center gap-2 text-sm font-semibold tracking-[-0.03em] text-[var(--website-text-primary)] underline decoration-[rgba(34,34,29,0.28)] underline-offset-4 transition duration-200 ease-out hover:decoration-[var(--website-text-primary)] max-[529px]:inline-flex"
+          className="hidden items-center gap-2 text-sm font-semibold tracking-[-0.03em] text-[var(--website-text-primary)] underline decoration-[rgba(34,34,29,0.28)] underline-offset-4 transition duration-200 ease-out hover:decoration-[var(--website-text-primary)] max-[600px]:inline-flex"
         >
           <img
             src="/assets/github-logo.svg"
@@ -331,7 +312,7 @@ export function CtaButtons({ placement }: CtaButtonsProps) {
         data-analytics-event="github_button_clicked"
         data-analytics-target="github"
         data-analytics-placement={placement}
-        className="group relative inline-flex h-16 items-center justify-center overflow-hidden rounded-xl border-2 border-[var(--website-ui-primary)] px-5 py-4 pl-15 text-base font-semibold tracking-[-0.04em] text-[var(--website-text-primary)] transition duration-300 ease-out hover:bg-[rgba(34,34,29,0.06)] max-[529px]:hidden sm:text-xl"
+        className="group relative inline-flex h-16 items-center justify-center overflow-hidden rounded-xl border-2 border-[var(--website-ui-primary)] px-5 py-4 pl-15 text-base font-semibold tracking-[-0.04em] text-[var(--website-text-primary)] transition duration-300 ease-out hover:bg-[rgba(34,34,29,0.06)] max-[600px]:hidden sm:text-xl"
       >
         <div className="absolute left-5 translate-x-0 opacity-100 transition duration-300 ease-out group-hover:-translate-x-full group-hover:scale-x-50 group-hover:opacity-0 group-hover:blur-sm">
           <img

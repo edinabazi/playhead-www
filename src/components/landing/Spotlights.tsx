@@ -29,7 +29,7 @@ export function Spotlights() {
         {...inView}
         transition={{ duration: prefersReducedMotion ? 0 : 0.9, ease }}
       >
-        Made for people who still keep a music library.
+        From the first listen to the next set.
       </motion.h2>
       <div className="mt-12 grid w-full gap-5 sm:mt-20 lg:grid-cols-3">
         {spotlights.map((spotlight, index) => {
@@ -49,7 +49,7 @@ export function Spotlights() {
               }}
             >
               <div
-                className="m-3 rounded-[30px] bg-[#1A1A18] px-6 py-8"
+                className="m-3 overflow-hidden rounded-[30px] bg-[#1A1A18]"
                 style={{ cornerShape: "squircle" } as React.CSSProperties}
               >
                 <Visual />

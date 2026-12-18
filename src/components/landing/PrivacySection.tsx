@@ -14,7 +14,7 @@ export function PrivacySection() {
   return (
     <section
       aria-labelledby="privacy-heading"
-      className="flex w-full max-w-[1120px] flex-col items-center px-5 pb-28 sm:pb-40"
+      className="flex w-full max-w-[960px] flex-col items-center px-5 pb-28 sm:pb-40"
     >
       <motion.h2
         id="privacy-heading"
@@ -24,10 +24,10 @@ export function PrivacySection() {
       >
         Local-first, by design.
       </motion.h2>
-      <ul className="mt-12 grid w-full gap-x-10 gap-y-8 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
-        {privacyPoints.map((point, index) => (
+      <ul className="mt-14 grid w-full gap-8 sm:mt-20 md:grid-cols-3">
+        {privacyPoints.map(({ title, body, Icon }, index) => (
           <motion.li
-            key={point.title}
+            key={title}
             className="motion-preload translate-y-[14px] opacity-0"
             initial={prefersReducedMotion ? false : softRevealInitial}
             whileInView={revealAnimate}
@@ -38,11 +38,12 @@ export function PrivacySection() {
               delay: prefersReducedMotion ? 0 : index * 0.06,
             }}
           >
-            <h3 className="text-2xl font-bold leading-tight tracking-[-0.04em] text-[var(--website-text-primary)]">
-              {point.title}
+            <Icon aria-hidden="true" size={32} />
+            <h3 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.04em] text-[var(--website-text-primary)]">
+              {title}
             </h3>
             <p className="mt-2 text-base font-medium leading-[1.4] tracking-[-0.03em] text-[var(--website-text-muted)]">
-              {point.body}
+              {body}
             </p>
           </motion.li>
         ))}

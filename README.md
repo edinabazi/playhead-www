@@ -43,17 +43,17 @@ src/
 
 ## SEO
 
-The site is static and SEO-first. Copy and metadata live in `src/content/site.ts`, with rendering handled by `src/layouts/BaseLayout.astro`. All sections render into the initial HTML.
+Astro prerenders the homepage and the AI summary at build time. Copy and metadata live in `src/content/site.ts`, with rendering handled by `src/layouts/BaseLayout.astro`. All sections render into the initial HTML.
 
-Structured data (`src/lib/seo.ts`):
+### Structured data in `src/lib/seo.ts`
 
-- `SoftwareApplication`, `WebSite` and `Person` JSON-LD describing the app, its platforms, price and downloads
-- `FAQPage` JSON-LD generated from the FAQ
+- `SoftwareApplication`, `WebSite`, `Person` and `SoftwareSourceCode` JSON-LD describing the app, its platforms, price and downloads
+- `FAQPage` JSON-LD generated from the same questions and answers as the page. Keep question IDs stable so shared links still work.
 
-Crawler files in `public/`:
+### Crawler files
 
-- `robots.txt` allows all crawlers, including AI assistants, and points to the sitemap
-- `sitemap.xml` lists the page; update `lastmod` when the content changes
-- `llms.txt` is a plain-text summary for AI assistants. Keep it in step with the features and FAQ when the app changes
+- `public/robots.txt` allows all crawlers, including AI assistants, and points to the sitemap
+- `public/sitemap.xml` lists the page. Update `lastmod` when the content changes
+- `src/pages/llms.txt.ts` generates `/llms.txt` from the app version, downloads, FAQ and integrations in `src/content/site.ts`. Check `dist/client/llms.txt` after building.
 
 The canonical site URL is `https://playheadapp.com`.

@@ -12,7 +12,8 @@ export default {
     const response = await astroWorker.fetch(request, env, ctx);
 
     if (env.PUBLIC_DATAFAST_WEBSITE_ID) {
-      trackAICrawlerResponse(request, response, ctx, {
+      // Keep background requests alive after Cloudflare returns the response.
+      trackAICrawlerResponse(request, response, ctx.waitUntil.bind(ctx), {
         websiteId: env.PUBLIC_DATAFAST_WEBSITE_ID,
         domain: env.PUBLIC_DATAFAST_DOMAIN ?? "playheadapp.com",
       });

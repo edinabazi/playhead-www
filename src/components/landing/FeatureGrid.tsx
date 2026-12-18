@@ -13,7 +13,7 @@ export function FeatureGrid() {
 
   return (
     <motion.section
-      className="motion-preload grid w-full max-w-240 translate-y-6 grid-cols-2 auto-rows-[152px] gap-x-4 gap-y-10 px-5 pt-16 pb-28 opacity-0 sm:grid-cols-4 sm:auto-rows-[168px] sm:gap-y-12 sm:pt-24 sm:pb-40"
+      className="motion-preload grid w-full max-w-240 translate-y-6 grid-cols-2 gap-x-4 gap-y-10 px-5 py-20 opacity-0 sm:grid-cols-4 sm:gap-y-14 sm:py-28"
       {...inView}
       transition={{ duration: prefersReducedMotion ? 0 : 0.9, ease }}
       aria-labelledby="features-heading"
@@ -24,7 +24,7 @@ export function FeatureGrid() {
       {features.map(({ title, Icon, iconSrc }, index) => (
         <motion.div
           key={title.join(" ")}
-          className="motion-preload flex h-full translate-y-[18px] flex-col items-center justify-center gap-4 text-center opacity-0"
+          className="motion-preload flex flex-col items-center gap-3 sm:gap-4 text-center opacity-0"
           initial={prefersReducedMotion ? false : softRevealInitial}
           whileInView={revealAnimate}
           viewport={{ once: true, amount: 0.35 }}
@@ -35,18 +35,18 @@ export function FeatureGrid() {
           }}
         >
           {iconSrc ? (
-            <img src={iconSrc} alt="" aria-hidden="true" className="size-12" />
+            <img src={iconSrc} alt="" aria-hidden="true" className="size-10 lg:size-12" />
           ) : (
             Icon && (
               <Icon
                 aria-hidden="true"
                 size={48}
                 strokeWidth={2.25}
-                className="size-12 text-black"
+                className="size-10 lg:size-12 text-black"
               />
             )
           )}
-          <h3 className="text-2xl font-bold leading-[0.96] tracking-[-0.035em] text-black sm:text-[28px]">
+          <h3 className="text-xl font-bold leading-[1.02] tracking-[-0.035em] text-black min-[390px]:text-2xl sm:text-xl md:text-2xl lg:text-[28px]">
             {title[0]}
             <br />
             {title[1]}

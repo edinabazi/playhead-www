@@ -1,0 +1,229 @@
+.playhead-demo {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.playhead-demo > svg {
+  display: block;
+  width: 100%;
+}
+.loop-fill,
+.loop-needle {
+  transform: translateX(80px);
+}
+.loop-beat {
+  transform: translateX(68px);
+}
+.track-meter {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.cloud-demo {
+  /* Start with the second comment in view. All delays share this clock. */
+  --duration: 12s;
+  --start: -4.9s;
+  --wave-height: clamp(100px, 19vw, 148px);
+  height: calc(var(--wave-height) + 100px);
+}
+.cloud-demo > svg {
+  height: var(--wave-height);
+  overflow: hidden;
+}
+.cloud-fill {
+  transform: translateX(-400px);
+}
+.cloud-needle {
+  transform: translateX(320px);
+}
+.cloud-comment {
+  position: absolute;
+  inset: var(--wave-height) 0 0;
+  pointer-events: none;
+}
+.cloud-avatar {
+  position: absolute;
+  left: var(--position);
+  translate: -50% -30%;
+  border-radius: 50%;
+  border: 3px solid #1a1a18;
+}
+.cloud-bubble {
+  position: absolute;
+  top: 40px;
+  left: var(--position);
+  translate: calc(-1 * var(--position)) 0;
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--website-text-primary-on-dark);
+  border-radius: 16px;
+  color: #22221d;
+  font-size: clamp(13px, 2vw, 16px);
+  letter-spacing: -0.025em;
+  opacity: 0;
+  transform-origin: var(--position) top;
+}
+.cloud-bubble::before {
+  content: "";
+  position: absolute;
+  left: var(--position);
+  top: 0;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -45%) rotate(45deg);
+  background: inherit;
+}
+.cloud-time {
+  font-size: 0.8em;
+  color: #6d695d;
+}
+.cloud-comment:nth-of-type(2) .cloud-avatar {
+  box-shadow: 0 0 0 2px #ff641c;
+}
+.cloud-comment:nth-of-type(2) .cloud-bubble {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .playhead-demo[data-playing="true"] {
+    .loop-fill,
+    .loop-needle {
+      animation: cue-loop 4s linear infinite;
+    }
+    .loop-beat {
+      animation: count-beats 4s steps(8) infinite;
+    }
+    .next-track {
+      animation: find-track 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+    .track-meter {
+      animation-name: levels;
+      animation-duration: 0.72s;
+      animation-timing-function: ease-in-out;
+      animation-direction: alternate;
+      animation-iteration-count: infinite;
+    }
+    .cloud-fill {
+      animation: sound-progress var(--duration) linear var(--start) infinite;
+    }
+    .cloud-needle {
+      animation: sound-time var(--duration) linear var(--start) infinite;
+    }
+    .cloud-avatar {
+      animation: commenter var(--duration) ease-out
+        calc(var(--start) + var(--delay) - var(--duration)) infinite;
+    }
+    .cloud-bubble {
+      animation: comment var(--duration) cubic-bezier(0.22, 1, 0.36, 1)
+        calc(var(--start) + var(--delay) - var(--duration)) infinite;
+    }
+    .cloud-comment:last-child .cloud-bubble {
+      animation-name: final-comment;
+    }
+  }
+}
+@keyframes cue-loop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(160px);
+  }
+}
+@keyframes count-beats {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(136px);
+  }
+}
+@keyframes find-track {
+  0%,
+  43%,
+  100% {
+    transform: translateY(0);
+  }
+  50%,
+  93% {
+    transform: translateY(80px);
+  }
+}
+@keyframes levels {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  30% {
+    transform: scaleY(1.15);
+  }
+  70% {
+    transform: scaleY(0.62);
+  }
+  85% {
+    transform: scaleY(0.98);
+  }
+}
+@keyframes sound-progress {
+  from {
+    transform: translateX(-720px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes sound-time {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(720px);
+  }
+}
+@keyframes commenter {
+  0%,
+  15%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 #ff641c00;
+  }
+  2% {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 3px #ff641c;
+  }
+  5%,
+  12% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 2px #ff641c;
+  }
+}
+@keyframes comment {
+  0%,
+  25%,
+  100% {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.94);
+  }
+  3%,
+  22% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Only 15% of the waveform remains after the last comment. */
+@keyframes final-comment {
+  0%,
+  15%,
+  100% {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.94);
+  }
+  3%,
+  12% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

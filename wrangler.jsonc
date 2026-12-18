@@ -5,7 +5,16 @@
 	"main": "src/worker.ts",
 	"assets": {
 		"directory": "./dist",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		// Track page and crawler-discovery requests before serving static HTML.
+		"run_worker_first": [
+			"/*",
+			"!/_astro/*",
+			"!/assets/*",
+			"!/icons/*",
+			"!/favicon.ico",
+			"!/favicon.svg"
+		]
 	},
 	"observability": {
 		"enabled": true

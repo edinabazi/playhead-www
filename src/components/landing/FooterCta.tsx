@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { CtaButtons } from "./CtaButtons";
+import { app } from "../../content/site";
 import { ease } from "./motion";
 
 export function FooterCta() {
@@ -13,8 +13,7 @@ export function FooterCta() {
       viewport={{ once: true, amount: 0.22 }}
       transition={{ duration: prefersReducedMotion ? 0 : 0.9, ease }}
     >
-      <CtaButtons placement="footer" />
-      <div className="relative mt-20 flex w-full justify-center overflow-visible">
+      <div className="relative flex w-full justify-center overflow-visible">
         <motion.img
           src="/assets/playhead-footer-wordmark.svg"
           alt="Playhead"
@@ -35,12 +34,12 @@ export function FooterCta() {
         <p className="absolute bottom-7 left-1/2 w-full -translate-x-1/2 text-center text-sm font-semibold tracking-tighter text-[var(--website-text-muted)] sm:bottom-8 sm:text-base">
           Designed and built with ❤️ by{" "}
           <a
-            href="https://edinabazi.com"
+            href={app.author.url}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[var(--website-text-primary)] underline decoration-[rgba(34,34,29,0.32)] underline-offset-4 transition duration-200 ease-out hover:decoration-[var(--website-text-primary)]"
           >
-            Edin
+            {app.author.name}
           </a>
           .
         </p>

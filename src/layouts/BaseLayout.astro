@@ -1,5 +1,6 @@
 ---
 import { faqJsonLd, pageSeo, softwareJsonLd } from "../lib/seo";
+import { app } from "../content/site";
 import "../styles/global.css";
 ---
 
@@ -10,7 +11,7 @@ import "../styles/global.css";
     <link rel="apple-touch-icon" href="/assets/playhead-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffdb" />
-    <meta name="author" content="Edin Abazi" />
+    <meta name="author" content={app.author.name} />
     <meta
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1"
@@ -21,12 +22,13 @@ import "../styles/global.css";
     <meta name="description" content={pageSeo.description} />
     <link rel="canonical" href={pageSeo.canonicalUrl} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Playhead" />
+    <meta property="og:site_name" content={app.name} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content={pageSeo.canonicalUrl} />
     <meta property="og:title" content={pageSeo.openGraph.title} />
     <meta property="og:description" content={pageSeo.openGraph.description} />
     <meta property="og:image" content={pageSeo.openGraph.image} />
+    <meta property="og:image:type" content="image/png" />
     <meta
       property="og:image:width"
       content={String(pageSeo.openGraph.imageWidth)}
@@ -40,7 +42,31 @@ import "../styles/global.css";
     <meta name="twitter:title" content={pageSeo.twitter.title} />
     <meta name="twitter:description" content={pageSeo.twitter.description} />
     <meta name="twitter:image" content={pageSeo.twitter.image} />
+    <meta name="twitter:image:alt" content={pageSeo.openGraph.imageAlt} />
     <title>{pageSeo.title}</title>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(softwareJsonLd())}
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd())} />
+    <noscript>
+      <style>
+        .motion-preload {
+          filter: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+          translate: none !important;
+        }
+        [aria-label="Playhead screenshots"] {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body
+    class="bg-[var(--website-ui-background)] text-[var(--website-text-primary)] antialiased"
+  >
+    <slot />
     <script src="/analytics/config.js" is:inline></script>
     <script id="datafast-queue" is:inline>
       window.datafast =
@@ -143,24 +169,5 @@ import "../styles/global.css";
       });
 
     </script>
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(softwareJsonLd())}
-    />
-    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd())} />
-    <noscript>
-      <style>
-        .motion-preload {
-          filter: none !important;
-          opacity: 1 !important;
-          transform: none !important;
-        }
-      </style>
-    </noscript>
-  </head>
-  <body
-    class="bg-[var(--website-ui-background)] text-[var(--website-text-primary)] antialiased"
-  >
-    <slot />
   </body>
 </html>

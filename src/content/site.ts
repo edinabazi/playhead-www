@@ -6,57 +6,146 @@ import {
   FilePen,
   Flag,
   FolderSearch,
-  GlobeX,
-  Keyboard,
+  HardDrive,
+  Headphones,
+  ChartNoAxesColumn,
   ListFilter,
-  ListMusic,
+  Radio,
   MonitorSmartphone,
   SlidersHorizontal,
-  Timer,
+  Disc3,
+  Server,
+  Speaker,
+  Moon,
+  Sun,
+  UserRoundX,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export const siteUrl = "https://playheadapp.com";
 
-export const links = {
-  downloadMacAppleSilicon:
-    "https://github.com/edinabazi/playhead/releases/latest/download/Playhead-mac-arm64.dmg",
-  downloadMacIntel:
-    "https://github.com/edinabazi/playhead/releases/latest/download/Playhead-mac-x64.dmg",
-  downloadWindows:
-    "https://github.com/edinabazi/playhead/releases/latest/download/Playhead-win-x64.exe",
-  downloadLinux: "https://github.com/edinabazi/playhead/releases/latest",
-  github: "https://github.com/edinabazi/playhead",
-} as const;
-
-export const seo = {
-  title: "Playhead: Free Waveform Music Player for Mac, Windows & Linux",
-  description:
-    "Playhead is a free, open-source music player for your own files. Waveform playback, loops and markers, BPM and key detection, smart playlists, lyrics and an EQ.",
-  canonicalPath: "/",
-  openGraph: {
-    title: "Playhead: A local music player with waveforms",
-    description:
-      "A slick, open-source music player for people who still keep a real music library. Waveforms, loops, markers, BPM and key detection, smart playlists, no accounts.",
-    image: "/assets/ogimage.png",
-    imageAlt: "Playhead app interface",
-    imageWidth: 1200,
-    imageHeight: 630,
-  },
-  twitter: {
-    title: "Playhead: A local music player with waveforms",
-    description:
-      "A free, waveform-based music player for local music libraries on Mac, Windows and Linux.",
-    image: "/assets/ogimage.png",
-  },
-} as const;
+const github = "https://github.com/edinabazi/playhead";
+const latest = `${github}/releases/latest`;
+const download = `${latest}/download/Playhead`;
 
 export const app = {
   name: "Playhead",
+  version: "1.0.0",
   author: { name: "Edin Abazi", url: "https://edinabazi.com" },
-  license: "https://github.com/edinabazi/playhead/blob/main/LICENSE",
-  releases: "https://github.com/edinabazi/playhead/releases",
+  license: `${github}/blob/main/LICENSE`,
+  homebrew: "brew install --cask edinabazi/tap/playhead",
   operatingSystems: ["macOS", "Windows", "Linux"],
+} as const;
+
+export const links = {
+  github,
+  issues: `${github}/issues`,
+  tracking: `${github}/blob/main/docs/tracking.md`,
+  latest,
+  releaseNotes: `${github}/releases/tag/v${app.version}`,
+  downloadMacAppleSilicon: `${download}-mac-arm64.dmg`,
+  downloadMacIntel: `${download}-mac-x64.dmg`,
+  downloadWindows: `${download}-win-x64.exe`,
+} as const;
+
+export const downloads = [
+  {
+    platform: "macOS",
+    arch: "Apple silicon",
+    files: [
+      ["DMG", links.downloadMacAppleSilicon],
+      ["ZIP", `${download}-mac-arm64.zip`],
+    ],
+  },
+  {
+    platform: "macOS",
+    arch: "Intel",
+    files: [
+      ["DMG", links.downloadMacIntel],
+      ["ZIP", `${download}-mac-x64.zip`],
+    ],
+  },
+  {
+    platform: "Windows",
+    arch: "x64",
+    files: [
+      ["Installer", links.downloadWindows],
+      ["ZIP", `${download}-win-x64.zip`],
+    ],
+  },
+  {
+    platform: "Linux",
+    arch: "x86_64",
+    files: [
+      ["AppImage", `${download}-linux-x86_64.AppImage`],
+      ["Debian", `${download}-linux-amd64.deb`],
+      ["tar.gz", `${download}-linux-x64.tar.gz`],
+    ],
+  },
+  {
+    platform: "Linux",
+    arch: "ARM64",
+    files: [
+      ["AppImage", `${download}-linux-aarch64.AppImage`],
+      ["Debian", `${download}-linux-arm64.deb`],
+      ["tar.gz", `${download}-linux-arm64.tar.gz`],
+    ],
+  },
+] as const;
+
+export const screenshots = [
+  {
+    label: "Dark",
+    Icon: Moon,
+    src: "/assets/playhead-app-screenshot.png",
+    width: 2200,
+    height: 1512,
+    alt: "The After Hours playlist in dark mode with four hot cues on the waveform",
+  },
+  {
+    label: "Light",
+    Icon: Sun,
+    src: "/assets/playhead-light.webp",
+    width: 2200,
+    height: 1512,
+    alt: "Playhead in light mode with Movement by Sun People selected",
+  },
+  {
+    label: "EQ",
+    Icon: SlidersHorizontal,
+    src: "/assets/playhead-equalizer.webp",
+    width: 2984,
+    height: 1512,
+    alt: "A five-band parametric EQ curve next to tracks highlighted by key and tempo",
+  },
+  {
+    label: "Spectrogram",
+    Icon: ChartNoAxesColumn,
+    src: "/assets/playhead-spectrogram.webp",
+    width: 2200,
+    height: 1512,
+    alt: "The spectrogram of Movement by Sun People showing frequencies up to 22 kHz",
+  },
+] as const;
+
+const title = "Playhead | Free waveform music player for Mac, Windows & Linux";
+const description =
+  "Playhead is a free, open-source music player for Mac, Windows and Linux. Play local files gaplessly, seek on waveforms and find tracks by BPM and key.";
+const image = "/assets/ogimage.png";
+
+export const seo = {
+  title,
+  description,
+  canonicalPath: "/",
+  openGraph: {
+    title,
+    description,
+    image,
+    imageAlt: "Playhead wordmark over golden leaves against a blue sky",
+    imageWidth: 1257,
+    imageHeight: 600,
+  },
+  twitter: { title, description, image },
 } as const;
 
 export type Feature = {
@@ -71,7 +160,7 @@ export const features: Feature[] = [
     Icon: AudioLines,
   },
   {
-    title: ["Loops &", "markers"],
+    title: ["Loops &", "hot cues"],
     Icon: Flag,
   },
   {
@@ -87,8 +176,8 @@ export const features: Feature[] = [
     Icon: FolderSearch,
   },
   {
-    title: ["Playlists", "& tags"],
-    Icon: ListMusic,
+    title: ["Gapless", "playback"],
+    Icon: Disc3,
   },
   {
     title: ["Metadata", "editing"],
@@ -99,20 +188,20 @@ export const features: Feature[] = [
     Icon: Captions,
   },
   {
-    title: ["10-band", "equalizer"],
+    title: ["Parametric", "equalizer"],
     Icon: SlidersHorizontal,
   },
   {
-    title: ["Speed &", "sleep timer"],
-    Icon: Timer,
+    title: ["Headphone", "profiles"],
+    Icon: Headphones,
   },
   {
-    title: ["Local-first", "library"],
-    Icon: GlobeX,
+    title: ["Network", "streaming"],
+    Icon: Radio,
   },
   {
-    title: ["Keyboard", "shortcuts"],
-    Icon: Keyboard,
+    title: ["Track", "spectrograms"],
+    Icon: ChartNoAxesColumn,
   },
   {
     title: ["Last.fm", "integration"],
@@ -133,115 +222,130 @@ export const features: Feature[] = [
 ];
 
 export type Faq = {
+  id: string;
   question: string;
   answer: string;
+  source?: { label: string; href: string };
 };
+
+export const formats = [
+  "MP3",
+  "FLAC",
+  "WAV",
+  "AIFF",
+  "M4A",
+  "AAC",
+  "ALAC",
+  "Ogg Vorbis",
+  "Opus",
+  "DSD",
+] as const;
 
 export const faqs: Faq[] = [
   {
+    id: "faq-about",
     question: "What is Playhead?",
     answer:
-      "Playhead is a free, open-source, waveform-based music player for your local music library. It’s built for people who still keep real music files, organize folders, edit metadata, and want a cleaner way to listen.",
+      "Playhead is a free, open-source waveform music player for macOS, Windows and Linux. Edin Abazi built the native desktop app in Rust with GPUI. Playhead 1.0 is its first stable release.",
+    source: { label: "Read the MIT license", href: app.license },
   },
   {
-    question: "Is Playhead a streaming app?",
+    id: "faq-install",
+    question: "Which Playhead download should I choose?",
     answer:
-      "No. Playhead plays the music files on your computer. If you want, you can connect SoundCloud to play your SoundCloud likes, playlists and feed next to your library, but that’s optional.",
+      "On a Mac, check About This Mac and choose the Apple silicon or Intel DMG. On Windows, use the x64 installer. On Linux, choose the x86_64 or ARM64 build for your processor. Both Linux builds come as an AppImage, a Debian package or a tar.gz archive.",
+    source: { label: "View release files on GitHub", href: links.releaseNotes },
   },
   {
-    question: "Do I need an account?",
+    id: "faq-upgrade",
+    question: "Can I upgrade from 0.4 or a 1.0 beta?",
     answer:
-      "No. No signups, no accounts, no cloud profile. Open the app, import your music folders, and start listening.",
+      "Yes. Playhead opens existing SQLite libraries in place without making a separate backup. For older JSON libraries, it keeps the originals and backs them up before importing. Your playlists, favorites, cue points, tags, BPM analysis and settings carry over. You may need to reconnect SoundCloud or Last.fm. Beta users can update directly and keep their beta update preference.",
   },
   {
-    question: "Does Playhead work offline?",
+    id: "faq-offline",
+    question: "Can I listen offline without an account?",
     answer:
-      "Yes. Your library lives on your machine, not in the cloud. Only the optional Last.fm and SoundCloud integrations need an internet connection.",
+      "Yes. Add a folder or drop a file onto the player. Local playback works offline without a Playhead account, ads or a subscription. Connecting other services is optional.",
   },
   {
-    question: "What file formats does it support?",
-    answer:
-      "MP3, FLAC, WAV, AIFF, M4A, AAC, OGG and Opus. You can choose which formats Playhead imports in Settings.",
+    id: "faq-formats",
+    question: "What audio formats can I play?",
+    answer: `Playhead supports ${formats.slice(0, -1).join(", ")} and ${formats.at(-1)}. You can also use a CUE sheet to browse the individual tracks in a single album recording.`,
   },
   {
-    question: "What platforms does it support?",
+    id: "faq-gapless",
+    question: "Does Playhead support gapless playback?",
     answer:
-      "macOS (Apple Silicon and Intel), Windows and Linux (AppImage and .deb). Mac builds are signed and notarized. Windows and Linux builds aren’t signed yet, so your system may ask you to confirm before opening them.",
+      "Yes. Playhead plays consecutive local tracks without adding a pause between them, so live sets and continuous albums flow from one track to the next. Turn on crossfade if you want the tracks to overlap.",
   },
   {
-    question: "Can I browse by folders?",
+    id: "faq-lyrics",
+    question: "Does Playhead show synced lyrics?",
     answer:
-      "Yes. Folder mode lets you browse and filter tracks by the folders you imported, including nested subfolders. Perfect if your collection is already organized your own way.",
+      "Yes. Playhead reads embedded lyrics and matching .lrc files. Timed lyrics follow the music, and you can click a line to jump to it.",
   },
   {
-    question: "Can I browse like a normal music library?",
+    id: "faq-folders",
+    question: "Can I keep my folder structure?",
     answer:
-      "Yes. Library mode organizes your music into tracks, artists and albums, with playlists, tags and loved tracks alongside.",
+      "Yes. Folder mode follows your existing folders and subfolders. Switch to Library mode to browse the same files by artist, album, playlist or tag. Playhead leaves the files where they are.",
   },
   {
-    question: "Can I edit track metadata?",
+    id: "faq-dj-sets",
+    question: "How do I prepare a DJ set?",
     answer:
-      "Yes. Edit titles, artists, albums, genres, years, track and disc numbers, composers, BPM, comments and artwork, written back to your files where the format supports it.",
+      "Sort tracks by BPM or key, then highlight compatible tracks, including half-time and double-time matches. Press M to drop a marker, assign up to eight hot cues and use keys 1–8 to jump between them. Loop a section to check a transition.",
   },
   {
-    question: "Can Playhead detect BPM and musical key?",
+    id: "faq-import",
+    question: "Can I import playlists and cue points?",
     answer:
-      "Yes. Playhead estimates BPM for tracks that don’t have it and can detect each track’s key, shown in Camelot notation (like 8A) for harmonic mixing. Both appear as sortable columns.",
+      "Import M3U and M3U8 playlists, rekordbox XML, Traktor NML collections and Serato crates. You can exchange cue points with rekordbox via XML and import djay Pro hot cues with their slots, labels and colors.",
   },
   {
-    question: "What are smart playlists?",
+    id: "faq-smart-playlists",
+    question: "How do Smart Playlists work?",
     answer:
-      "Playlists built from rules, like “genre contains house and BPM between 120 and 128”. They update on their own as your library changes.",
+      "Combine groups of rules to pick tracks automatically. For example, match house or techno, then narrow the selection to 120–128 BPM. New tracks that match appear in the playlist automatically.",
   },
   {
-    question: "Does Playhead show lyrics?",
+    id: "faq-library-health",
+    question: "Can I edit tags and fix missing tracks?",
     answer:
-      "Yes. It reads lyrics embedded in your files or from a matching .lrc file. Timed lyrics follow playback and you can click a line to jump to it. Lyrics stay local; Playhead doesn’t fetch them online.",
+      "Yes. Edit metadata and cover art in supported files. Under Settings → Library health, you can compare duplicates, relink missing tracks and check lossless files for signs of lossy encoding. Right-click a track to see its spectrogram.",
   },
   {
-    question: "Why waveform-based?",
+    id: "faq-backup",
+    question: "How do I back up my Playhead library?",
     answer:
-      "Waveforms make music feel more visual and usable. You can see the structure of a track, jump around faster, loop a section, drop markers, and understand the energy of a song at a glance.",
+      "Open Settings → Data in Playhead and export a library backup. This saves your library data. Back up the music files in your folders separately.",
   },
   {
-    question: "Is this made for DJs?",
+    id: "faq-audio-output",
+    question: "Can I use a headphone profile or an external DAC?",
     answer:
-      "Kind of. Playhead isn’t trying to replace DJ software with decks and mixing. It’s for DJs, collectors and producers who want a fast way to dig through, preview and prep local tracks: BPM and key, loops, markers, smart playlists, duplicate finding, and rekordbox, Traktor and Serato playlist import.",
+      "Import an AutoEQ profile or drag the EQ bands to make your own curve for each output. Click the audio format in the player to inspect the signal path. Compatible devices on macOS and Windows support exclusive output and automatic sample rate switching.",
   },
   {
-    question: "Can I import playlists from other apps?",
+    id: "faq-streaming",
+    question: "Can I stream from Jellyfin, Navidrome or Subsonic?",
     answer:
-      "Yes. Import M3U and M3U8 playlists, rekordbox XML, Traktor NML collections and Serato crates. You can also export playlists as M3U, M3U8, rekordbox XML or Traktor NML.",
+      "Yes. Playhead can browse and play music from Jellyfin, Navidrome and Subsonic servers. You can also connect a WebDAV or SMB share, open a stream URL or link SoundCloud in Settings → Accounts.",
   },
   {
-    question: "How does Playhead update?",
+    id: "faq-privacy",
+    question: "Does Playhead collect usage data?",
     answer:
-      "Playhead checks for new releases and downloads them in the background. When an update is ready you’ll see an Update button, and the release notes show after it installs.",
+      "Official Playhead builds send anonymous usage events by default. Turn off Share anonymous usage in Settings → General. Your music library stays on your computer.",
+    source: { label: "See which events Playhead sends", href: links.tracking },
   },
   {
-    question: "Is Playhead open source?",
+    id: "faq-contribute",
+    question: "How can I contribute?",
     answer:
-      "Yes. Playhead is open source and MIT licensed. The code is on GitHub.",
-  },
-  {
-    question: "Is Playhead free?",
-    answer:
-      "Yes. Playhead is free to download and use, with no ads and no paid tiers.",
-  },
-  {
-    question: "Is Playhead finished?",
-    answer:
-      "Not yet. Playhead is in beta and under active development, with frequent releases. Expect rough edges and fast improvements.",
-  },
-  {
-    question: "Does Playhead collect data?",
-    answer:
-      "Playhead has no accounts, no ads and no cloud library. It includes optional anonymous usage analytics that you can turn off in Settings. Last.fm and SoundCloud only receive data if you connect them.",
-  },
-  {
-    question: "Can I contribute?",
-    answer:
-      "Yes. Contributions, issues, ideas, bug reports and design feedback are welcome on GitHub. Many recent features started as GitHub issues.",
+      "You can report bugs, suggest features and submit pull requests on GitHub. For bug reports, include your operating system, Playhead version and steps to reproduce the issue.",
+    source: { label: "Playhead issues on GitHub", href: links.issues },
   },
 ];
 
@@ -256,58 +360,57 @@ export type Spotlight = {
 export const spotlights: Spotlight[] = [
   {
     eyebrow: "Waveform tools",
-    title: "Your waveform is a workspace.",
-    body: "See the shape of every track, then work with it directly.",
+    title: "Mark the drop.",
+    body: "Click the waveform to seek, then loop the part you want to hear again.",
     points: [
-      "Shift+drag to loop any section",
-      "Press M to drop named markers",
-      "SoundCloud comments right on the waveform",
-      "Playback speed with pitch lock",
+      "Press M to drop a marker",
+      "Jump to eight hot cues with keys 1–8",
+      "Skip by bars or change the loop length",
+      "Import hot cues from djay Pro",
     ],
     visual: "waveform",
   },
   {
-    eyebrow: "Crate digging",
-    title: "Prep sets without the heavy software.",
-    body: "Sort, filter and organize a big collection fast.",
+    eyebrow: "Set preparation",
+    title: "Find the next track.",
+    body: "Highlight tracks that fit the key and tempo of the one you’re playing.",
     points: [
-      "BPM and key detection in Camelot notation",
-      "Smart playlists by genre, BPM, year and tags",
-      "rekordbox, Traktor and Serato playlist import",
-      "Find duplicate tracks across folders",
+      "Read keys in Camelot notation",
+      "Match half-time and double-time tracks",
+      "Group rules in Smart Playlists",
+      "Exchange cues with rekordbox via XML",
     ],
     visual: "crate",
   },
   {
-    eyebrow: "Your sound",
-    title: "Tuned to the way you listen.",
-    body: "Everything sounds right, from quiet evenings to loud rooms.",
+    eyebrow: "Sound",
+    title: "Tune each output.",
+    body: "Save one EQ curve for your headphones and another for your speakers.",
     points: [
-      "10-band equalizer with presets",
-      "Volume normalization that reads ReplayGain tags",
-      "Volume boost up to 200% with a limiter",
-      "Sleep timer and synced lyrics",
+      "Drag bands on a live parametric EQ",
+      "Import AutoEQ headphone profiles",
+      "Check the signal path to your DAC",
+      "Switch sample rates on supported devices",
     ],
     visual: "equalizer",
   },
 ];
 
-export const formats = [
-  "MP3",
-  "FLAC",
-  "WAV",
-  "AIFF",
-  "M4A",
-  "AAC",
-  "OGG",
-  "Opus",
-] as const;
-
 export const integrations = [
   {
-    name: "Last.fm",
-    icon: "/icons/lastdotfm.svg",
-    body: "Scrobble what you play and keep your loved tracks in sync.",
+    name: "Music servers",
+    Icon: Server,
+    body: "Browse Navidrome, Subsonic and Jellyfin libraries, connect WebDAV or SMB shares, or open a stream URL.",
+  },
+  {
+    name: "Wireless speakers",
+    Icon: Speaker,
+    body: "Send music to DLNA and UPnP speakers. On macOS, use AirPlay 2 to play across multiple rooms.",
+  },
+  {
+    name: "Listening history",
+    Icon: Headphones,
+    body: "Scrobble to Last.fm or ListenBrainz, including your own ListenBrainz server. Share what’s playing on Discord.",
   },
 ] as const;
 
@@ -341,18 +444,17 @@ export const soundcloudFeatures = [
 export const privacyPoints = [
   {
     title: "No account",
+    Icon: UserRoundX,
     body: "Download it and start listening. There’s nothing to sign up for.",
   },
   {
     title: "Your files stay put",
-    body: "Playhead reads your music where it lives. Nothing is uploaded.",
+    Icon: HardDrive,
+    body: "Playhead reads your files in place and stores your library locally.",
   },
   {
-    title: "No ads, ever",
-    body: "No recommendations engine, no sponsored tracks, no upsells.",
-  },
-  {
-    title: "Analytics are optional",
-    body: "Anonymous usage analytics can be turned off in Settings.",
+    title: "Free and open source",
+    Icon: CodeXml,
+    body: "Listen without ads or a subscription. The code is MIT licensed.",
   },
 ] as const;
