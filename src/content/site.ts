@@ -351,7 +351,6 @@ export const faqs: Faq[] = [
 ];
 
 export type Spotlight = {
-  eyebrow: string;
   title: string;
   body: string;
   points: string[];
@@ -360,7 +359,6 @@ export type Spotlight = {
 
 export const spotlights: Spotlight[] = [
   {
-    eyebrow: "Waveform tools",
     title: "Mark the drop.",
     body: "Click the waveform to seek, then loop the part you want to hear again.",
     points: [
@@ -372,7 +370,6 @@ export const spotlights: Spotlight[] = [
     visual: "waveform",
   },
   {
-    eyebrow: "Set preparation",
     title: "Find the next track.",
     body: "Highlight tracks that fit the key and tempo of the one you’re playing.",
     points: [
@@ -384,7 +381,6 @@ export const spotlights: Spotlight[] = [
     visual: "crate",
   },
   {
-    eyebrow: "Sound",
     title: "Tune each output.",
     body: "Save one EQ curve for your headphones and another for your speakers.",
     points: [

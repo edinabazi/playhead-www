@@ -15,7 +15,7 @@ export function SoundCloudSection() {
   return (
     <section
       aria-labelledby="soundcloud-heading"
-      className="w-full bg-[#1A1A18] px-5 py-16 text-[var(--website-text-primary-on-dark)] sm:py-[92px]"
+      className="w-full bg-[#1A1A18] px-5 pt-16 pb-24 text-[var(--website-text-primary-on-dark)] sm:pt-[92px] sm:pb-36"
     >
       <motion.div
         className="motion-preload mx-auto flex w-full max-w-[1120px] translate-y-6 flex-col items-center opacity-0"
@@ -64,10 +64,6 @@ export function SoundCloudSection() {
             </motion.li>
           ))}
         </ul>
-        <p className="mt-16 text-center text-sm sm:mt-24 font-medium tracking-[-0.02em] text-[rgba(255,255,234,0.5)]">
-          Connect in Settings → Accounts. Playback depends on track availability
-          on SoundCloud.
-        </p>
       </motion.div>
     </section>
   );

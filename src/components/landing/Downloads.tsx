@@ -1,4 +1,45 @@
+import { Check, Copy } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { app, downloads, links } from "../../content/site";
+
+function HomebrewCommand() {
+  const [status, setStatus] = useState("");
+  const reset = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(reset.current), []);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(app.homebrew);
+      setStatus("Copied!");
+    } catch {
+      setStatus("Copy failed. Select the command to copy manually.");
+    }
+    window.clearTimeout(reset.current);
+    reset.current = window.setTimeout(() => setStatus(""), 2200);
+  }
+
+  const copied = status === "Copied!";
+  return (
+    <span className="relative inline-flex min-w-0 items-center rounded-lg bg-black/5 pl-3">
+      <code className="min-w-0 select-all text-[11px] [overflow-wrap:anywhere] min-[390px]:text-xs sm:text-sm">
+        {app.homebrew}
+      </code>
+      <button
+        type="button"
+        aria-label="Copy Homebrew command"
+        onClick={copy}
+        className="group ml-1 grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-black/5 focus-visible:outline-2 motion-safe:transition motion-safe:active:scale-90"
+      >
+        <Copy size={16} aria-hidden="true" className={`col-start-1 row-start-1 motion-safe:transition-all ${copied ? "scale-50 rotate-45 opacity-0" : "opacity-70 group-hover:opacity-100"}`} />
+        <Check size={18} strokeWidth={3} aria-hidden="true" className={`col-start-1 row-start-1 text-green-800 motion-safe:transition-all motion-safe:duration-200 ${copied ? "scale-100" : "scale-50 -rotate-45 opacity-0"}`} />
+      </button>
+      <span role="status" className={`pointer-events-none absolute right-0 bottom-full mb-1 rounded-md bg-[#22221d] px-2 py-1 text-xs text-white motion-safe:transition ${status ? "opacity-100" : "translate-y-1 opacity-0"}`}>
+        {status}
+      </span>
+    </span>
+  );
+}
 
 export function Downloads() {
   return (
@@ -48,9 +89,7 @@ export function Downloads() {
       </ul>
       <p className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm font-medium tracking-tight">
         Homebrew on macOS
-        <code className="rounded-lg bg-black/5 px-3 py-2 text-center text-[11px] min-[390px]:text-xs sm:text-sm select-all">
-          {app.homebrew}
-        </code>
+        <HomebrewCommand />
       </p>
       <p className="mt-4 text-center text-sm font-semibold tracking-tight">
         <a

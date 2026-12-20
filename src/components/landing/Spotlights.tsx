@@ -55,9 +55,6 @@ export function Spotlights() {
                 <Visual />
               </div>
               <div className="flex flex-1 flex-col px-7 pb-8 pt-4">
-                <p className="text-sm font-bold uppercase tracking-[-0.01em] text-[var(--website-text-muted)]">
-                  {spotlight.eyebrow}
-                </p>
                 <h3 className="mt-2 text-[28px] font-bold leading-[1] tracking-[-0.04em] text-[var(--website-text-primary)]">
                   {spotlight.title}
                 </h3>
