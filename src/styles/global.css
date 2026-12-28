@@ -23,6 +23,20 @@ body {
   margin: 0;
 }
 
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    filter: blur(var(--reveal-blur, 8px));
+    transform: translateY(var(--reveal-y, 18px));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-reveal {
+    animation: hero-reveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
 /* Browsers without ::details-content use the native disclosure behavior. */
 @media (prefers-reduced-motion: no-preference) {
   #faq details::details-content {

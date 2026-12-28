@@ -11,6 +11,9 @@ export default defineConfig({
   site: "https://playheadapp.com",
   integrations: [react()],
 
+  // One small stylesheet on one page: inlining it saves a render-blocking request.
+  build: { inlineStylesheets: "always" },
+
   vite: {
     plugins: [tailwindcss()],
   },

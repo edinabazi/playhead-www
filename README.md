@@ -47,7 +47,7 @@ Astro prerenders the homepage and the AI summary at build time. Copy and metadat
 
 ### Structured data in `src/lib/seo.ts`
 
-- `SoftwareApplication`, `WebSite`, `Person` and `SoftwareSourceCode` JSON-LD describing the app, its platforms, price and downloads
+- `SoftwareApplication`, `WebSite`, `Organization`, `Person` and `SoftwareSourceCode` JSON-LD describing the app, its platforms, price and downloads
 - `FAQPage` JSON-LD generated from the same questions and answers as the page. Keep question IDs stable so shared links still work.
 
 ### Crawler files

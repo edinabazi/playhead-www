@@ -48,6 +48,15 @@ export function softwareJsonLd() {
     name: app.author.name,
     url: app.author.url,
   };
+  const organization = {
+    "@type": "Organization",
+    "@id": absoluteUrl("/#organization"),
+    name: app.name,
+    url: absoluteUrl("/"),
+    logo: absoluteUrl("/assets/playhead-icon.png"),
+    founder: { "@id": author["@id"] },
+    sameAs: [links.github],
+  };
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -58,9 +67,10 @@ export function softwareJsonLd() {
         name: app.name,
         description: seo.description,
         inLanguage: "en",
-        publisher: { "@id": author["@id"] },
+        publisher: { "@id": organization["@id"] },
         mainEntity: { "@id": absoluteUrl("/#app") },
       },
+      organization,
       author,
       {
         "@type": "SoftwareSourceCode",

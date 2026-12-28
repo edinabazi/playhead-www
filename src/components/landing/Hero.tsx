@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { screenshots } from "../../content/site";
 import { CtaButtons } from "./CtaButtons";
-import { ease, revealAnimate, softRevealInitial } from "./motion";
+import { ease } from "./motion";
 
 // Match the sidebar radius plus its inset in the original screenshots.
 const frameRadius = 40;
@@ -18,7 +18,12 @@ function AppPreview() {
     if (active === displayed) return;
     let cancelled = false;
     const image = new Image();
-    image.src = screenshots[active].src;
+    const next = screenshots[active];
+    if ("srcSet" in next) {
+      image.sizes = next.sizes;
+      image.srcset = next.srcSet;
+    }
+    image.src = next.src;
     image.decode().then(
       () => {
         if (!cancelled) setDisplayed(active);
@@ -37,21 +42,32 @@ function AppPreview() {
       className="relative isolate flex w-full flex-col items-center overflow-hidden rounded-[28px] bg-[#213541] py-5 sm:rounded-[52px] sm:py-9 lg:rounded-[68px] lg:py-12"
       style={{ cornerShape: "squircle" } as React.CSSProperties}
     >
-      <img
-        src="/assets/playhead-hero-bg.png"
-        alt=""
-        fetchPriority="low"
-        className="absolute inset-0 -z-10 size-full object-cover opacity-85"
-      />
-      <div className="relative flex aspect-[1.45] w-[90%] items-center justify-center sm:aspect-[1.85] sm:w-[86%]">
+      <picture>
+        <source
+          media="(max-width: 639px)"
+          type="image/avif"
+          srcSet="/assets/playhead-hero-bg-mobile.avif"
+        />
+        <img
+          src="/assets/playhead-hero-bg.png"
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 -z-10 size-full object-cover opacity-85"
+        />
+      </picture>
+      <div className="relative flex aspect-[1.45] w-[90%] [container-type:size] items-center justify-center sm:aspect-[1.85] sm:w-[86%]">
         <AnimatePresence initial={false}>
           <motion.img
             key={screenshot.src}
+            sizes={"sizes" in screenshot ? screenshot.sizes : undefined}
+            srcSet={"srcSet" in screenshot ? screenshot.srcSet : undefined}
             src={screenshot.src}
             alt={screenshot.alt}
             width={screenshot.width}
             height={screenshot.height}
             style={{
+              // Fit the frame by aspect ratio, so the size is known before loading.
+              width: `min(100cqw, ${(screenshot.width / screenshot.height) * 100}cqh)`,
               borderRadius: `${(frameRadius / screenshot.width) * 100}% / ${(frameRadius / screenshot.height) * 100}%`,
             }}
             fetchPriority="high"
@@ -67,7 +83,7 @@ function AppPreview() {
                     opacity: { duration: 0.23, ease: "easeInOut" },
                   }
             }
-            className="absolute max-h-full w-auto shadow-[0_20px_64px_#0008] outline-1 -outline-offset-1 outline-white/20"
+            className="absolute h-auto shadow-[0_20px_64px_#0008] outline-1 -outline-offset-1 outline-white/20"
           />
         </AnimatePresence>
       </div>
@@ -105,18 +121,10 @@ function AppPreview() {
 }
 
 export function Hero() {
-  const prefersReducedMotion = useReducedMotion();
-  const loadInitial = prefersReducedMotion ? false : softRevealInitial;
-  const transition = { duration: prefersReducedMotion ? 0 : 0.75, ease };
-
   return (
     <section className="flex w-full max-w-[1320px] flex-col items-center px-5">
-      <motion.div
-        className="motion-preload mb-9 sm:mb-12"
-        initial={loadInitial}
-        animate={revealAnimate}
-        transition={transition}
-      >
+      {/* CSS animations, so the hero can appear before React hydrates. */}
+      <div className="hero-reveal mb-9 sm:mb-12">
         <a href="/" aria-label="Playhead home" className="block">
           <img
             src="/assets/playhead-logo.svg"
@@ -126,14 +134,9 @@ export function Hero() {
             className="h-11 w-auto sm:h-[62px]"
           />
         </a>
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="motion-preload mx-auto max-w-5xl text-center"
-        initial={loadInitial}
-        animate={revealAnimate}
-        transition={{ ...transition, delay: 0.1 }}
-      >
+      <div className="hero-reveal mx-auto max-w-5xl text-center [animation-delay:0.1s]">
         <h1 className="text-[10.5vw] font-bold leading-[0.9] tracking-[-0.04em] text-[var(--website-text-primary)] sm:text-6xl lg:text-[64px]">
           Beautiful, local, free
           <br className="hidden sm:inline" />
@@ -145,29 +148,15 @@ export function Hero() {
           Play local albums gaplessly, mark cues on the waveform and find the
           next track by key and BPM.
         </p>
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="motion-preload relative z-30 mt-7 flex flex-col items-center max-[600px]:w-full"
-        initial={loadInitial}
-        animate={{
-          ...revealAnimate,
-          // Even blur(0) prevents the download menu from blurring the page behind it.
-          transitionEnd: { filter: "none" },
-        }}
-        transition={{ ...transition, delay: 0.18 }}
-      >
+      <div className="hero-reveal relative z-30 mt-7 flex flex-col items-center [animation-delay:0.18s] max-[600px]:w-full">
         <CtaButtons placement="hero" />
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="motion-preload mt-8 w-full sm:mt-12"
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ ...transition, delay: 0.24 }}
-      >
+      <div className="hero-reveal mt-8 w-full [--reveal-blur:0px] [--reveal-y:32px] [animation-delay:0.24s] sm:mt-12">
         <AppPreview />
-      </motion.div>
+      </div>
     </section>
   );
 }

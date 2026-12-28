@@ -99,6 +99,9 @@ export const screenshots = [
     label: "Dark",
     Icon: Moon,
     src: "/assets/playhead-app-screenshot.png",
+    srcSet:
+      "/assets/playhead-app-screenshot-750.webp 750w, /assets/playhead-app-screenshot-1100.webp 1100w, /assets/playhead-app-screenshot-2200.webp 2200w",
+    sizes: "(min-width: 1320px) 880px, (min-width: 640px) 68vw, 90vw",
     width: 2200,
     height: 1512,
     alt: "The After Hours playlist in dark mode with four hot cues on the waveform",
@@ -129,7 +132,7 @@ export const screenshots = [
   },
 ] as const;
 
-const title = "Playhead | Free waveform music player for Mac, Windows & Linux";
+const title = "Playhead | Free waveform music player: Mac, Windows & Linux";
 const description =
   "Playhead is a free, open-source music player for Mac, Windows and Linux. Play local files gaplessly, seek on waveforms and find tracks by BPM and key.";
 const image = "/assets/ogimage.png";
